@@ -1,4 +1,4 @@
-const CACHE='vgns-pwa-16.1';
+const CACHE='vgns-pwa-16.6';
 const FILES=['./index.html','./manifest.json','./icon.png','./icon-192.png','./apple-touch-icon.png','./bg-cultivation.webp','./bg-zombie.webp','./bg-life.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vgns-pwa-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
