@@ -1,0 +1,5 @@
+const CACHE='vgns-pwa-16.1';
+const FILES=['./index.html','./manifest.json','./icon.png','./icon-192.png','./apple-touch-icon.png','./bg-cultivation.webp','./bg-zombie.webp','./bg-life.webp'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vgns-pwa-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;const u=new URL(r.url);if(r.mode==='navigate'&& (u.pathname===new URL('./',self.location.href).pathname||u.pathname===new URL('./index.html',self.location.href).pathname)){e.respondWith(fetch(r).then(async res=>{if(res.ok){try{await (await caches.open(CACHE)).put('./index.html',res.clone())}catch{}}return res}).catch(()=>caches.match('./index.html')));return;}if(FILES.some(f=>new URL(f,self.location.href).href===r.url))e.respondWith(caches.match(r).then(hit=>hit||fetch(r)));});
